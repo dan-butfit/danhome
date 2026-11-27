@@ -29,18 +29,23 @@
 
   /* 한 줄(글 맨 아래) */
   /* 맨 위 초록 줄 → 왼쪽 큰 로고 · 오른쪽 TODAY|TOTAL, 아래 끝 줄맞춤. 묶음은 줄 아래 공간의 세로 가운데(단 쌤 11/28) */
-  .bar { position: absolute; inset: 0; padding: 4px 6px 0;
+  /* 황금비 배치(단 쌤 11/28): 초록 줄은 상자 폭 가득.
+     안쪽 여백 18px = 로고 높이 48 ÷ φ²(2.618).
+     줄 아래 남는 세로 공간을 위 1 : 아래 φ(1.618)로 나눠, 묶음을 황금 분할점에 둠 */
+  .bar { position: absolute; inset: 0; padding-top: 2px;
          display: flex; flex-direction: column; box-sizing: border-box; }
-  .bar .row { flex: 1; display: flex; align-items: center; }
-  .bar .line { flex: 1; display: flex; justify-content: space-between; align-items: flex-end; gap: 12px; }
+  .bar .row { flex: 1; display: flex; flex-direction: column; padding: 0 18px; }
+  .bar .row::before { content: ''; flex: 1 1 0; }
+  .bar .row::after { content: ''; flex: 1.618 1 0; }
+  .bar .line { flex: none; display: flex; justify-content: space-between; align-items: flex-end; gap: 12px; }
   .bar .logo { height: 48px; width: auto; display: block; }
-  .bar .count { display: flex; align-items: flex-end; gap: 14px; line-height: 1; margin-bottom: 1px; }
+  .bar .count { display: flex; align-items: flex-end; gap: 14px; line-height: 1; margin-bottom: -2px; }
   .bar .count .label { line-height: 1; }
   .bar .rule { flex: none; height: 2px; background: var(--num); border-radius: 1px; }
   /* 오른쪽 위 작은 이름표(단 쌤 11/28). TODAY·TOTAL 라벨과 같은 글꼴.
      오른쪽 칸 높이 = 로고 높이: 이름표는 로고 위 끝, 숫자는 로고 아래 끝에 맞춤 */
   .bar .side { height: 48px; display: flex; flex-direction: column; justify-content: space-between; align-items: flex-end; }
-  .bar .brand { line-height: 1; margin-top: 1px; }
+  .bar .brand { line-height: 1; margin-top: -2px; }  /* 글자 윗선·밑선을 로고 위·아래 끝에 맞춤 */
   .bar .item { display: flex; align-items: baseline; gap: 6px; }
   .bar .num { font-size: 13px; }
   .bar .sep { width: 1px; height: 14px; background: var(--label); opacity: .4; }
