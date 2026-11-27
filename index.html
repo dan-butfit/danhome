@@ -29,7 +29,9 @@
 
   /* 한 줄(글 맨 아래) */
   .bar { position: absolute; left: 0; right: 0; bottom: 0; height: 44px; padding: 0 6px;
-         display: flex; justify-content: flex-end; align-items: center; gap: 14px; box-sizing: border-box; }
+         display: flex; justify-content: space-between; align-items: center; box-sizing: border-box; }
+  .bar .logo { height: 30px; width: auto; display: block; }
+  .bar .count { display: flex; align-items: center; gap: 14px; }
   .bar .item { display: flex; align-items: baseline; gap: 6px; }
   .bar .num { font-size: 22px; }
   .bar .sep { width: 1px; height: 14px; background: var(--label); opacity: .4; }
@@ -52,9 +54,12 @@
 </head>
 <body>
 <div class="bar" id="bar" hidden>
-  <div class="item"><span class="label">TODAY</span><span class="num" data-k="today">–</span></div>
-  <div class="sep"></div>
-  <div class="item"><span class="label">TOTAL</span><span class="num" data-k="total">–</span></div>
+  <img class="logo" src="tb-logo.png" alt="TEAM BUTFIT">
+  <div class="count">
+    <div class="item"><span class="label">TODAY</span><span class="num" data-k="today">–</span></div>
+    <div class="sep"></div>
+    <div class="item"><span class="label">TOTAL</span><span class="num" data-k="total">–</span></div>
+  </div>
 </div>
 
 <div class="card" id="card" hidden>
