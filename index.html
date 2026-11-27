@@ -37,6 +37,10 @@
   .bar .count { display: flex; align-items: flex-end; gap: 14px; line-height: 1; margin-bottom: 1px; }
   .bar .count .label { line-height: 1; }
   .bar .rule { flex: none; height: 2px; background: var(--num); border-radius: 1px; }
+  /* 오른쪽 위 작은 이름표(단 쌤 11/28). TODAY·TOTAL 라벨과 같은 글꼴.
+     오른쪽 칸 높이 = 로고 높이: 이름표는 로고 위 끝, 숫자는 로고 아래 끝에 맞춤 */
+  .bar .side { height: 48px; display: flex; flex-direction: column; justify-content: space-between; align-items: flex-end; }
+  .bar .brand { line-height: 1; margin-top: 1px; }
   .bar .item { display: flex; align-items: baseline; gap: 6px; }
   .bar .num { font-size: 13px; }
   .bar .sep { width: 1px; height: 14px; background: var(--label); opacity: .4; }
@@ -61,11 +65,14 @@
 <div class="bar" id="bar" hidden>
   <div class="rule"></div>
   <div class="row"><div class="line">
-    <img class="logo" src="tb-logo.png" alt="TEAM BUTFIT">
-    <div class="count">
-      <div class="item"><span class="label">TODAY</span><span class="num" data-k="today">–</span></div>
-      <div class="sep"></div>
-      <div class="item"><span class="label">TOTAL</span><span class="num" data-k="total">–</span></div>
+    <img class="logo" src="tb-logo.png?v=2" alt="TEAM BUTFIT">
+    <div class="side">
+      <span class="label brand">DAN'S HOME</span>
+      <div class="count">
+        <div class="item"><span class="label">TODAY</span><span class="num" data-k="today">–</span></div>
+        <div class="sep"></div>
+        <div class="item"><span class="label">TOTAL</span><span class="num" data-k="total">–</span></div>
+      </div>
     </div>
   </div></div>
 </div>
