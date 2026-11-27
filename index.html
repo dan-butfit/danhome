@@ -28,8 +28,8 @@
   .num { font-weight: 700; color: var(--num); font-variant-numeric: tabular-nums; line-height: 1; }
 
   /* 한 줄(글 맨 아래) */
-  /* 왼쪽 큰 로고 · 오른쪽 TODAY|TOTAL, 아래 끝 줄맞춤. 묶음은 상자 세로 가운데 → 맨 아래 초록 줄(단 쌤 11/28) */
-  .bar { position: absolute; inset: 0; padding: 0 6px 4px;
+  /* 맨 위 초록 줄 → 왼쪽 큰 로고 · 오른쪽 TODAY|TOTAL, 아래 끝 줄맞춤. 묶음은 줄 아래 공간의 세로 가운데(단 쌤 11/28) */
+  .bar { position: absolute; inset: 0; padding: 4px 6px 0;
          display: flex; flex-direction: column; box-sizing: border-box; }
   .bar .row { flex: 1; display: flex; align-items: center; }
   .bar .line { flex: 1; display: flex; justify-content: space-between; align-items: flex-end; gap: 12px; }
@@ -59,6 +59,7 @@
 </head>
 <body>
 <div class="bar" id="bar" hidden>
+  <div class="rule"></div>
   <div class="row"><div class="line">
     <img class="logo" src="tb-logo.png" alt="TEAM BUTFIT">
     <div class="count">
@@ -67,7 +68,6 @@
       <div class="item"><span class="label">TOTAL</span><span class="num" data-k="total">–</span></div>
     </div>
   </div></div>
-  <div class="rule"></div>
 </div>
 
 <div class="card" id="card" hidden>
