@@ -39,7 +39,7 @@
   .bar .row::after { content: ''; flex: 1.618 1 0; }
   .bar .line { flex: none; display: flex; justify-content: space-between; align-items: flex-end; gap: 12px; }
   .bar .logo { height: 48px; width: auto; display: block; }
-  /* 왼쪽 로고 묶음: 버핏서울 워드마크 → 팀버핏 로고, 아래 끝 맞춤(단 쌤 11/29) */
+  /* 왼쪽 로고: 버핏서울 워드마크만(단 쌤 11/29, 팀버핏 로고는 뺌). 숫자 줄과 아래 끝 맞춤 */
   .bar .logos { display: flex; align-items: flex-end; gap: 14px; }
   .bar .bfs { height: 14px; width: auto; display: block; margin-bottom: 1px; }
   @media (prefers-color-scheme: dark) { .bar .bfs { filter: invert(1); } }
@@ -56,12 +56,9 @@
     .bar .brand { flex-basis: 100%; text-align: right; }
     .bar .brand-sep { display: none; }
   }
-  /* 폭 400px 이하(휴대폰): 두 로고를 위아래로. 이름표 윗선 = 버핏서울 로고 윗선 */
+  /* 폭 400px 이하(휴대폰): 로고를 조금 작게 */
   @media (max-width: 400px) {
-    .bar .logos { flex-direction: column; align-items: flex-start; gap: 8px; }
-    .bar .logo { height: 40px; }
-    .bar .bfs { height: 10px; margin-bottom: 0; }
-    .bar .count { row-gap: 35px; }
+    .bar .bfs { height: 12px; }
   }
   .bar .item { display: flex; align-items: baseline; gap: 6px; }
   .bar .num { font-size: 13px; }
@@ -89,7 +86,6 @@
   <div class="row"><div class="line">
     <div class="logos">
       <img class="bfs" src="bfs-logo.png?v=1" alt="BUTFITSEOUL">
-      <img class="logo" src="tb-logo.png?v=2" alt="TEAM BUTFIT">
     </div>
     <div class="count">
       <span class="label brand">DAN'S HOME</span>
