@@ -22,7 +22,9 @@
       --label: #9b9a97; --num: #00FF47; --title: #e6e6e4;
     }
   }
-  html, body { margin: 0; height: 100%; background: var(--page); overflow: hidden; }
+  /* 바탕 투명: Notion 페이지 색(웹 #191919, 앱 #202020 등)이 그대로 비치게(단 쌤 11/29) */
+  :root { color-scheme: light dark; }  /* Notion이 다크 테마에서 color-scheme: dark를 쓰므로 맞춰야 투명 바탕이 흰색으로 칠해지지 않음 */
+  html, body { margin: 0; height: 100%; background: transparent; overflow: hidden; }
   body { font-family: 'Barlow Condensed', 'DIN Condensed', 'Arial Narrow', sans-serif; letter-spacing: .06em; }
   .label { font-size: 13px; font-weight: 600; color: var(--label); }
   .num { font-weight: 700; color: var(--num); font-variant-numeric: tabular-nums; line-height: 1; }
@@ -31,12 +33,12 @@
   /* 맨 위 초록 줄 → 왼쪽 큰 로고 · 오른쪽 TODAY|TOTAL, 아래 끝 줄맞춤. 묶음은 줄 아래 공간의 세로 가운데(단 쌤 11/28) */
   /* 황금비 배치(단 쌤 11/28): 초록 줄은 상자 폭 가득.
      안쪽 여백 18px = 로고 높이 48 ÷ φ²(2.618).
-     줄 아래 남는 세로 공간을 위 1 : 아래 φ(1.618)로 나눠, 묶음을 황금 분할점에 둠 */
+     줄 아래 세로 공간은 처음 1 : φ였다가, 팀버핏 로고를 빼면서 1 : 1(가운데)로 바꿈 */
   .bar { position: absolute; inset: 0; padding-top: 2px;
          display: flex; flex-direction: column; box-sizing: border-box; }
   .bar .row { flex: 1; display: flex; flex-direction: column; padding: 0 18px; }
   .bar .row::before { content: ''; flex: 1 1 0; }
-  .bar .row::after { content: ''; flex: 1.618 1 0; }
+  .bar .row::after { content: ''; flex: 1 1 0; }  /* 11/29: 로고가 한 줄이 되어 세로 가운데로 */
   .bar .line { flex: none; display: flex; justify-content: space-between; align-items: flex-end; gap: 12px; }
   .bar .logo { height: 48px; width: auto; display: block; }
   /* 왼쪽 로고: 버핏서울 워드마크만(단 쌤 11/29, 팀버핏 로고는 뺌). 숫자 줄과 아래 끝 맞춤 */
