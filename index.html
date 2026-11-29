@@ -41,7 +41,7 @@
   .bar .logo { height: 48px; width: auto; display: block; }
   /* 왼쪽 로고: 버핏서울 워드마크만(단 쌤 11/29, 팀버핏 로고는 뺌). 숫자 줄과 아래 끝 맞춤 */
   .bar .logos { display: flex; align-items: flex-end; gap: 14px; }
-  .bar .bfs { height: 14px; width: auto; display: block; margin-bottom: 1px; }
+  .bar .bfs { height: 14px; width: auto; display: block; transform: translateY(1px); }  /* 글자 밑선을 숫자 줄 밑선에 맞춤 */
   @media (prefers-color-scheme: dark) { .bar .bfs { filter: invert(1); } }
   .bar .count { display: flex; align-items: flex-end; gap: 14px; line-height: 1; margin-bottom: -2px; }
   .bar .count .label { line-height: 1; }
