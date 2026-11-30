@@ -49,7 +49,7 @@
   .bar .count .label { line-height: 1; }
   /* 맨 위 줄 = 버핏그라운드·팀버핏·런포트 흰색 1줄 로고를 작게 이어 붙여 반복(단 쌤 11/29, 초록 줄 대체).
      BI 가이드: 다른 브랜드와 함께 쓸 때는 모노톤만. 라이트 모드에서는 검정으로 반전 */
-  .bar .rule { flex: none; height: 8px; background: url(brand-strip.png?v=1) repeat-x left center / auto 8px; opacity: .85;
+  .bar .rule { flex: none; height: 8px; background: url(brand-strip.png?v=1) repeat-x left center / auto 8px; opacity: .5;  /* 11/30 밤 단 쌤 "투명도를 조금" .85 → .5 */
  }
   /* 로고 띠가 왼쪽으로 천천히 흐름(단 쌤 11/30). 한 바퀴 = 그림 한 장 폭(1014×40을 높이 8px로 줄이면 202.8px), 10초 ≈ 초당 20px(24초는 너무 느리다는 단 쌤 의견으로 당김) */
   @keyframes strip-flow { from { background-position: 0 center; } to { background-position: -202.8px center; } }
