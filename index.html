@@ -136,17 +136,16 @@
     for (var i = 0; i < t.length; i++) { var c = document.createElement('span'); c.className = 'ch'; c.style.setProperty('--i', i); c.textContent = t[i]; a.appendChild(c); }
   })();
 
-  // 클릭: 먼저 지금 Notion 페이지(바깥 창)를 홈으로 바꿈. 1.5초 안에 바뀌지 않으면(앱에서 막힘) 새 창으로 엶
+  // 클릭: Notion 데스크톱 앱 안이면 notion:// 주소로 앱에 직접 넘김(임베드 안 일반 링크는 앱이 뒤쪽 새 탭으로만 엶).
+  // 브라우저면 지금 탭을 홈으로 바꿈. 바깥 창 이동이 막히면 새 창으로 엶
   (function () {
     var a = document.querySelector('.brand-link'); if (!a) return;
-    var leaving = false;
-    addEventListener('beforeunload', function () { leaving = true; });
-    addEventListener('pagehide', function () { leaving = true; });
+    var ID = '4236c4cd1aa28167be3df7599acbf72b';
+    var inApp = /Notion\//i.test(navigator.userAgent) || /Electron/i.test(navigator.userAgent);
     a.addEventListener('click', function (e) {
       e.preventDefault();
-      var url = a.href;
-      try { window.top.location.href = url; } catch (err) { window.open(url, '_blank', 'noopener'); return; }
-      setTimeout(function () { if (!leaving) window.open(url, '_blank', 'noopener'); }, 1500);
+      if (inApp) { window.top.location.href = 'notion://www.notion.so/' + ID; return; }
+      try { window.top.location.href = a.href; } catch (err) { window.open(a.href, '_blank', 'noopener'); }
     });
   })();
 
