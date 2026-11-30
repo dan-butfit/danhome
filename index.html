@@ -6,6 +6,7 @@
 <meta name="robots" content="noindex">
 <title>Visitors</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
+<script src="brand-flip.js?v=1" defer></script>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&display=swap" rel="stylesheet">
 <style>
   /* 단 HOME 방문자 카운터
@@ -47,14 +48,10 @@
   @media (prefers-color-scheme: dark) { .bar .bfs { filter: invert(1); } }
   .bar .count { display: flex; align-items: flex-end; gap: 14px; line-height: 1; margin-bottom: -2px; }
   .bar .count .label { line-height: 1; }
-  /* 맨 위 줄 = 버핏그라운드·팀버핏·런포트 흰색 1줄 로고를 작게 이어 붙여 반복(단 쌤 11/29, 초록 줄 대체).
-     BI 가이드: 다른 브랜드와 함께 쓸 때는 모노톤만. 라이트 모드에서는 검정으로 반전 */
-  .bar .rule { flex: none; height: 8px; background: url(brand-strip.png?v=1) repeat-x left center / auto 8px; opacity: .85;
- }
-  /* 로고 띠가 왼쪽으로 천천히 흐름(단 쌤 11/30). 한 바퀴 = 그림 한 장 폭(1014×40을 높이 8px로 줄이면 202.8px), 10초 ≈ 초당 20px(24초는 너무 느리다는 단 쌤 의견으로 당김) */
-  @keyframes strip-flow { from { background-position: 0 center; } to { background-position: -202.8px center; } }
-  @media (prefers-reduced-motion: reduce) { .bar .rule { animation: none; } }
-  @media (prefers-color-scheme: light) { .bar .rule { filter: invert(1); } }
+  /* 맨 위 줄 = 버핏그라운드·팀버핏·런포트 1줄 로고를 높이 8px로 이어 반복(단 쌤 11/29, 초록 줄 대체).
+     11/30: 흐르기 대신 멈춰 있다가 가끔 배지처럼 뒤집혀 컬러 로고로 보였다 돌아옴 → brand-flip.js가 그림.
+     되돌리기: 백업_로고띠뒤집기_1130/index.html */
+  .bar .rule { flex: none; }
   /* DAN'S HOME은 TODAY 왼쪽, 같은 줄·아래 끝 맞춤(단 쌤 11/28). TODAY·TOTAL 라벨과 같은 글꼴.
      좁은 폭에서는 아래 미디어 쿼리대로 이름표만 윗줄로 */
   .bar .brand { line-height: 1; }
@@ -104,7 +101,7 @@
 </head>
 <body>
 <div class="bar" id="bar" hidden>
-  <div class="rule"></div>
+  <div class="rule brand-flip"></div>
   <div class="row"><div class="line">
     <div class="logos">
       <img class="bfs" src="bfs-logo.png?v=1" alt="BUTFITSEOUL">

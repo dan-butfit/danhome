@@ -5,20 +5,18 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
 <title>Brand strip</title>
+<script src="brand-flip.js?v=1" defer></script>
 <style>
-  /* 단 HOME 글 맨 위 바로가기 줄 아래에 두는 흐르는 로고 선(단 쌤 11/30).
-     하단 footer(index.html ?v=bar)의 .rule과 같은 그림·속도. 방문자 수는 세지 않음 */
+  /* 단 HOME 글 맨 위 바로가기 줄 아래에 두는 로고 띠(단 쌤 11/30).
+     하단 footer(index.html ?v=bar)의 .rule과 같은 띠(brand-flip.js). 방문자 수는 세지 않음
+     되돌리기: 백업_로고띠뒤집기_1130/strip.html */
   :root { color-scheme: light dark; }
   html, body { margin: 0; height: 100%; background: transparent; overflow: hidden; }
   body { display: flex; align-items: center; }
-  .rule { flex: 1; height: 8px; background: url(brand-strip.png?v=1) repeat-x left center / auto 8px; opacity: .85;
- }
-  @keyframes strip-flow { from { background-position: 0 center; } to { background-position: -202.8px center; } }
-  @media (prefers-color-scheme: light) { .rule { filter: invert(1); } }
-  @media (prefers-reduced-motion: reduce) { .rule { animation: none; } }
+  .rule { flex: 1; min-width: 0; }
 </style>
 </head>
 <body>
-<div class="rule"></div>
+<div class="rule brand-flip"></div>
 </body>
 </html>
