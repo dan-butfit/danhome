@@ -54,6 +54,16 @@
   /* DAN'S HOME은 TODAY 왼쪽, 같은 줄·아래 끝 맞춤(단 쌤 11/28). TODAY·TOTAL 라벨과 같은 글꼴.
      좁은 폭에서는 아래 미디어 쿼리대로 이름표만 윗줄로 */
   .bar .brand { line-height: 1; }
+  /* DAN'S HOME = 단 HOME 링크(단 쌤 11/30). 반투명 박스 + 글자에 초록 빛이 지나가는 반짝임.
+     Notion 임베드는 클릭 시 바깥 페이지 이동을 허용(allow-top-navigation-by-user-activation)해서 target=_top로 같은 탭에서 이동 */
+  .bar .brand-link { display: inline-block; padding: 3px 7px; margin: -4px -8px; border-radius: 4px;
+    background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.14); text-decoration: none; cursor: pointer; transition: border-color .2s, background-color .2s; }
+  .bar .brand-link:hover { border-color: var(--num); background: rgba(255,255,255,.1); }
+  .bar .shine { color: transparent; background-image: linear-gradient(100deg, var(--label) 35%, var(--num) 50%, var(--label) 65%);
+    background-size: 250% 100%; -webkit-background-clip: text; background-clip: text; animation: brand-shine 3.2s ease-in-out infinite; }
+  @keyframes brand-shine { 0% { background-position: 100% 0; } 55%, 100% { background-position: 0 0; } }
+  @media (prefers-color-scheme: light) { .bar .brand-link { background: rgba(0,0,0,.04); border-color: rgba(0,0,0,.14); } .bar .brand-link:hover { background: rgba(0,0,0,.07); } }
+  @media (prefers-reduced-motion: reduce) { .bar .shine { animation: none; color: var(--label); background-image: none; } }
   .bar .brand { white-space: nowrap; }
   /* 폭 520px 이하: 한 줄에 안 들어가 이름표만 윗줄로 */
   @media (max-width: 520px) {
@@ -93,7 +103,7 @@
       <img class="bfs" src="bfs-logo.png?v=1" alt="BUTFITSEOUL">
     </div>
     <div class="count">
-      <span class="label brand">DAN'S HOME</span>
+      <span class="brand"><a class="brand-link" href="https://app.notion.com/p/butfitseoul/HOME-4236c4cd1aa28167be3df7599acbf72b" target="_top" rel="noopener"><span class="label shine">DAN'S HOME</span></a></span>
       <div class="sep brand-sep"></div>
       <div class="item"><span class="label">TODAY</span><span class="num" data-k="today">–</span></div>
       <div class="sep"></div>
