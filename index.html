@@ -144,7 +144,13 @@
     var inApp = /Notion\//i.test(navigator.userAgent) || /Electron/i.test(navigator.userAgent);
     a.addEventListener('click', function (e) {
       e.preventDefault();
-      if (inApp) { window.top.location.href = 'notion://www.notion.so/' + ID; return; }
+      if (inApp) {
+        // 바깥 창 이동은 앱이 막음 → 팝업 권한으로 notion:// 를 넘겨 앱이 지금 탭에서 열게 함
+        var deep = 'notion://www.notion.so/' + ID;
+        var w = null; try { w = window.open(deep, '_blank'); } catch (err) {}
+        if (!w) { try { location.href = deep; } catch (err) {} }
+        return;
+      }
       try { window.top.location.href = a.href; } catch (err) { window.open(a.href, '_blank', 'noopener'); }
     });
   })();
