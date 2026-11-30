@@ -56,7 +56,7 @@
   .bar .brand { line-height: 1; }
   /* GO TO DAN'S HOME = 단 HOME 링크(단 쌤 11/30). 박스 없이 글자만.
      글자마다 차례로 초록으로 바뀌며 위로 톡 튀었다 내려오는 물결(3.2초마다).
-     같은 탭 이동(target=_top)은 Notion 앱에서 막혀서 새 창(target=_blank) + notion.so 주소로 엶 */
+     클릭하면 먼저 같은 탭 이동, 1.5초 안에 안 되면 새 창(아래 스크립트) */
   .bar .brand-link { text-decoration: none; cursor: pointer; display: inline-block; }
   .bar .brand-link .ch { display: inline-block; white-space: pre; color: var(--label);
     animation: brand-wave 3.2s ease-in-out infinite; animation-delay: calc(var(--i) * 0.05s); }
@@ -106,7 +106,7 @@
       <img class="bfs" src="bfs-logo.png?v=1" alt="BUTFITSEOUL">
     </div>
     <div class="count">
-      <span class="brand"><a class="brand-link label" href="https://www.notion.so/4236c4cd1aa28167be3df7599acbf72b" target="_blank" rel="noopener" aria-label="Go to Dan's Home">GO TO DAN'S HOME</a></span>
+      <span class="brand"><a class="brand-link label" href="https://www.notion.so/4236c4cd1aa28167be3df7599acbf72b" target="_top" aria-label="Go to Dan's Home">GO TO DAN'S HOME</a></span>
       <div class="sep brand-sep"></div>
       <div class="item"><span class="label">TODAY</span><span class="num" data-k="today">–</span></div>
       <div class="sep"></div>
@@ -134,6 +134,20 @@
     var a = document.querySelector('.brand-link'); if (!a) return;
     var t = a.textContent; a.textContent = '';
     for (var i = 0; i < t.length; i++) { var c = document.createElement('span'); c.className = 'ch'; c.style.setProperty('--i', i); c.textContent = t[i]; a.appendChild(c); }
+  })();
+
+  // 클릭: 먼저 지금 Notion 페이지(바깥 창)를 홈으로 바꿈. 1.5초 안에 바뀌지 않으면(앱에서 막힘) 새 창으로 엶
+  (function () {
+    var a = document.querySelector('.brand-link'); if (!a) return;
+    var leaving = false;
+    addEventListener('beforeunload', function () { leaving = true; });
+    addEventListener('pagehide', function () { leaving = true; });
+    a.addEventListener('click', function (e) {
+      e.preventDefault();
+      var url = a.href;
+      try { window.top.location.href = url; } catch (err) { window.open(url, '_blank', 'noopener'); return; }
+      setTimeout(function () { if (!leaving) window.open(url, '_blank', 'noopener'); }, 1500);
+    });
   })();
 
   var PROGRAMS = [];
