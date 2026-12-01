@@ -63,6 +63,10 @@
     ["TB 경영자 진급 과정", "진급 경영자 과정 승진", "정책", "0396c4cd1aa283fa952181efb3136faa"],
     ["TEAMBUTFIT Music", "음악 플레이리스트 선곡 스포티파이", "정책", "1ec6c4cd1aa280af833fc9c932e8f84c"]
   ];
+  // 링크: 원본 링크(전체 주소)면 그대로, 아니면 Notion 페이지 ID로 주소 만듦
+  function href(v) { return /^https?:/.test(v) ? v : "https://www.notion.so/" + v; }
+  // PC: 같은 탭에서 바로 이동(_top). 휴대폰(터치): Notion 앱이 같은 탭 이동을 막아 새 창(_blank)
+  var TARGET = window.matchMedia("(pointer: coarse)").matches ? "_blank" : "_top";
   var CHO = "ㄱㄲㄴㄷㄸㄹㅁㅂㅃㅅㅆㅇㅈㅉㅊㅋㅌㅍㅎ";
   function cho(s) { var r = ""; for (var i = 0; i < s.length; i++) { var c = s.charCodeAt(i) - 44032; r += (c >= 0 && c < 11172) ? CHO[Math.floor(c / 588)] : s[i]; } return r; }
   function norm(s) { return s.replace(/\s+/g, "").toLowerCase(); }
@@ -82,7 +86,7 @@
     hits = hits.slice(0, 6);
     dd.innerHTML = hits.length ? hits.map(function (h) {
       var d = h[1];
-      return '<a class="it" role="option" target="_blank" rel="noopener" href="https://www.notion.so/' + d[3] + '"><span>' + esc(d[0]) + '</span><span class="k">' + esc(d[2]) + '</span></a>';
+      return '<a class="it" role="option" target="' + TARGET + '" rel="noopener" href="' + href(d[3]) + '"><span>' + esc(d[0]) + '</span><span class="k">' + esc(d[2]) + '</span></a>';
     }).join("") : '<div class="em">찾는 문서가 없어요</div>';
     dd.style.display = "block";
   }
