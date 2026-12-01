@@ -52,20 +52,20 @@
 
   main { max-width: 800px; margin: 0 auto; padding: 24px 20px 96px; }
   .state { color: var(--dim); padding: 24px 0; } .state.bad, .msg.bad { color: var(--bad); }
-  .btn { display: inline-flex; align-items: center; justify-content: center; height: 44px; padding: 0 22px; border-radius: 22px; border: 0; background: #fff; color: #09080E; font-weight: 800; font-size: 15px; text-decoration: none; cursor: pointer; }
+  .btn { display: inline-flex; align-items: center; justify-content: center; height: 44px; padding: 0 22px; border-radius: 22px; border: 0; background: #fff; color: #09080E; font-weight: 700; font-size: 15px; text-decoration: none; cursor: pointer; }
   .btn.ghost { background: none; color: var(--text); border: 1px solid var(--line); font-weight: 600; }
   .btn.danger { background: none; color: var(--bad); border: 1px solid var(--line); font-weight: 600; margin-left: auto; }
   .btn:disabled { opacity: .5; }
 
   /* 검색 결과 */
-  .rt { font-size: 22px; font-weight: 800; margin: 4px 0 16px; } .cnt { color: var(--dim); font-size: 14px; font-weight: 400; }
+  .rt { font-size: 22px; font-weight: 700; margin: 4px 0 16px; } .cnt { color: var(--dim); font-size: 14px; font-weight: 400; }
   .r { display: block; padding: 14px 0; border-bottom: 1px solid var(--line); text-decoration: none; }
   .r-t { display: block; font-size: 18px; font-weight: 700; } .r:hover .r-t { text-decoration: underline; }
   .r-m { display: block; color: var(--dim); font-size: 13px; }
 
   /* 문서 */
   .crumb { margin: 0; color: var(--dim); font-size: 13px; }
-  .doc h1 { font-size: clamp(26px, 6vw, 36px); line-height: 1.3; font-weight: 900; margin: 4px 0 6px; }
+  .doc h1 { font-size: clamp(26px, 6vw, 36px); line-height: 1.3; font-weight: 700; letter-spacing: -0.01em; margin: 4px 0 6px; }
   .meta { margin: 0 0 20px; color: var(--dim); font-size: 13px; } .meta a { color: var(--text); }
   .toc { border: 1px solid var(--line); border-radius: 12px; padding: 14px 18px; margin: 0 0 24px; font-size: 14px; }
   .toc b { display: block; margin-bottom: 6px; }
@@ -74,7 +74,7 @@
   .body > :first-child { margin-top: 0; }
   .body p { margin: 10px 0; } .body p.gap { height: 8px; margin: 0; }
   .body h2 { font-size: 26px; } .body h3 { font-size: 21px; } .body h4 { font-size: 18px; } .body h5 { font-size: 16px; }
-  .body h2, .body h3, .body h4, .body h5 { font-weight: 800; line-height: 1.4; margin: 28px 0 8px; scroll-margin-top: 76px; }
+  .body h2, .body h3, .body h4, .body h5 { font-weight: 700; line-height: 1.4; margin: 28px 0 8px; scroll-margin-top: 76px; }
   .body a { color: var(--text); text-decoration: underline; text-decoration-color: #666; text-underline-offset: 3px; }
   .body a.mention, .body a.in { text-decoration-color: var(--green); }
   .body ul, .body ol { padding-left: 24px; margin: 8px 0; } .body li { margin: 3px 0; }
@@ -97,7 +97,7 @@
   details.tg > summary::-webkit-details-marker { display: none; }
   details.tg > summary::before { content: "▸"; flex: none; color: var(--dim); font-size: .8em; transition: transform .15s; display: inline-block; width: 1em; }
   details.tg[open] > summary::before { transform: rotate(90deg); }
-  details.tg-h1 > summary { font-size: 26px; font-weight: 800; } details.tg-h2 > summary { font-size: 21px; font-weight: 800; } details.tg-h3 > summary { font-size: 18px; font-weight: 800; } details.tg-h4 > summary { font-weight: 800; }
+  details.tg-h1 > summary { font-size: 26px; font-weight: 700; } details.tg-h2 > summary { font-size: 21px; font-weight: 700; } details.tg-h3 > summary { font-size: 18px; font-weight: 700; } details.tg-h4 > summary { font-weight: 700; }
   details.tg-h1, details.tg-h2 { border-bottom: 1px solid var(--line); scroll-margin-top: 70px; } details.tg-h3 { scroll-margin-top: 70px; }
   .tg-b { padding: 2px 0 10px 24px; }
   /* Notion 글자색·바탕색 */
