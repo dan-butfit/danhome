@@ -19,7 +19,10 @@
   html, body { margin: 0; background: transparent; height: 100%; overflow: hidden; }
   body { font-family: Pretendard, -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', sans-serif; }
   .wrap { display: flex; flex-direction: column; align-items: center; padding: 20px 20px 24px; box-sizing: border-box;
-          background: #191919; border-radius: 16px; height: 100%; overflow-y: auto; }
+          background: #191919; border-radius: 16px; height: 100%; overflow-y: auto;
+          /* 결과가 많아도 스크롤바가 생겨 검색창이 옆으로 밀리지 않게: 스크롤은 되되 막대는 숨김(단 쌤 12/1) */
+          scrollbar-width: none; }
+  .wrap::-webkit-scrollbar { display: none; }
   /* 로고: TB WIKI 시안 D(팀버핏 로고처럼 위 TB 겹선 + 아래 WIKI 슬랩 배지, 단 쌤 12/1 선택). 원본 wiki-logo.png */
   .logo { display: block; width: clamp(170px, 50vw, 280px); height: auto; }
   .sb { position: relative; width: 100%; max-width: 580px; margin-top: 0; }
