@@ -12,7 +12,7 @@
                font-family: Pretendard, -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', sans-serif; }
   .box { min-height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px;
          padding: 24px; box-sizing: border-box; text-align: center; }
-  p { margin: 0; font-size: 15px; color: #8a8a8a; }
+  p { margin: 0; font-size: 16px; line-height: 1.6; color: #8a8a8a; }
   .btn { display: block; width: 100%; max-width: 320px; box-sizing: border-box; padding: 16px 20px; border-radius: 26px;
          background: #ffffff; color: #09080E; font-size: 17px; font-weight: 800; text-decoration: none; }
   .sub { color: #8a8a8a; font-size: 14px; }
@@ -36,6 +36,8 @@
     var deep = "notion://www.notion.so/" + ids[ids.length - 1];
     app.href = deep; web.href = u;
     setTimeout(function () { location.href = deep; }, 60);   // 자동으로 한 번 시도. 안 넘어가면 위 버튼을 누름
+    // 앱은 이 창 뒤에서 문서로 넘어감. 이 창은 스스로 닫을 수 없어 닫는 법을 알림
+    setTimeout(function () { msg.innerHTML = "문서를 Notion 앱에서 열었어요.<br>왼쪽 위 ✕를 눌러 이 창을 닫아 주세요."; msg.style.color = "#e6e6e4"; app.textContent = "안 열렸으면 누르기"; }, 900);
   })();
 </script>
 </body>

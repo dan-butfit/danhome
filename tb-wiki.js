@@ -1,6 +1,6 @@
 // TB WIKI 검색 동작(tb-wiki.html·wiki.html이 불러 씀). 화면(CSS·검색창)은 html 쪽에 있음
 (function () {
-  var VER = "v7 (12/1)";
+  var VER = "v8 (12/1)";
   // 검색 목록 예비본(Apps Script가 응답하지 않을 때만 씀). 평소에는 아래 WIKI_API가 Notion '위키 문서' 표를 읽어 줌
   var DOCS = [
     ["관리 매뉴얼 - TB 셀레브레이션 배지", "배지 핀 원형 핀 100회 배지 재고", "관리 매뉴얼", "4286c4cd1aa2812d9c8df3ad6c9f6031"],
@@ -34,7 +34,7 @@
     if (mode === "top-app") return ["https://app.notion.com/p/" + id, "_top"];
     if (mode === "deep-top") return ["notion://www.notion.so/" + id, "_top"];
     if (mode === "deep") return ["notion://www.notion.so/" + id, "_blank"];
-    if (mode === "deep-self") return ["notion://www.notion.so/" + id, "_self"];   // 임베드 틀 자신이 앱 주소를 엶
+    if (mode === "deep-frame") return ["notion://www.notion.so/" + id, "_blank"];   // 누르면 아래 클릭 처리에서 가로채, 보이지 않는 안쪽 틀로 앱 주소를 엶
     if (mode === "top-js") return ["https://app.notion.com/p/" + id, "_blank"];   // 누르면 아래 클릭 처리에서 가로채 직접 이동을 시도
     if (mode === "go") return ["go.html#u=" + encodeURIComponent(u), "_blank"];
     return [u, "_blank"];
@@ -52,7 +52,7 @@
   }
 
   // 시험 화면: 검색창에 test(또는 테스트)를 넣으면, 같은 문서를 여러 방식으로 여는 줄이 나옴. 어느 방식이 그 기기에서 되는지 가려내는 용도
-  var TESTS = [["top", "1번"], ["top-app", "2번"], ["deep-top", "3번"], ["deep", "4번"], ["go", "5번"], ["blank", "6번"], ["deep-self", "7번"], ["top-js", "8번"]];
+  var TESTS = [["top", "1번"], ["top-app", "2번"], ["deep-top", "3번"], ["deep", "4번"], ["go", "5번"], ["blank", "6번"], ["deep-frame", "7번"], ["top-js", "8번"]];
   // test만 넣으면 전부, test3처럼 번호를 붙이면 그 줄만 나옴(목록이 안 보여도 엔터·검색 키로 그 방식을 바로 시험)
   function renderTest(n) {
     var doc = DOCS[0], list = n ? TESTS.filter(function (t) { return t[1] === n + "번"; }) : TESTS;
@@ -85,7 +85,13 @@
   // 진단(8번): 맨 위 창을 스크립트로 옮겨 보고 결과를 회색 글자로 남김
   dd.addEventListener("click", function (e) {
     var a = e.target.closest ? e.target.closest(".it") : null;
-    if (!a || a.querySelector(".k").textContent !== "top-js") return;
+    var kind = a ? a.querySelector(".k").textContent : "";
+    if (kind === "deep-frame") {
+      e.preventDefault();
+      var f = document.createElement("iframe"); f.style.display = "none"; f.src = a.getAttribute("href"); document.body.appendChild(f);
+      return;
+    }
+    if (kind !== "top-js") return;
     e.preventDefault();
     var msg, act = navigator.userActivation ? (navigator.userActivation.isActive ? "사용자 동작 인정됨" : "사용자 동작 인정 안 됨") : "?";
     try { window.top.location.href = a.getAttribute("href"); msg = "오류 없음(이동 요청은 나감)"; }
