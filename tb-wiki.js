@@ -1,6 +1,6 @@
 // TB WIKI 검색 동작(tb-wiki.html·wiki.html이 불러 씀). 화면(CSS·검색창)은 html 쪽에 있음
 (function () {
-  var VER = "v6 (12/1)";
+  var VER = "v7 (12/1)";
   // 검색 목록 예비본(Apps Script가 응답하지 않을 때만 씀). 평소에는 아래 WIKI_API가 Notion '위키 문서' 표를 읽어 줌
   var DOCS = [
     ["관리 매뉴얼 - TB 셀레브레이션 배지", "배지 핀 원형 핀 100회 배지 재고", "관리 매뉴얼", "4286c4cd1aa2812d9c8df3ad6c9f6031"],
@@ -87,10 +87,10 @@
     var a = e.target.closest ? e.target.closest(".it") : null;
     if (!a || a.querySelector(".k").textContent !== "top-js") return;
     e.preventDefault();
-    var msg;
+    var msg, act = navigator.userActivation ? (navigator.userActivation.isActive ? "사용자 동작 인정됨" : "사용자 동작 인정 안 됨") : "?";
     try { window.top.location.href = a.getAttribute("href"); msg = "오류 없음(이동 요청은 나감)"; }
     catch (err) { msg = "막힘: " + (err && err.message ? err.message : err); }
-    var info = dd.querySelector(".info"); if (info) info.textContent = "8번 결과 · " + msg + " · 상위 " + (location.ancestorOrigins ? Array.prototype.join.call(location.ancestorOrigins, ",") : "?");
+    var info = dd.querySelector(".info"); if (info) info.textContent = "8번 결과 · " + act + " · " + msg + " · 상위 " + (location.ancestorOrigins ? Array.prototype.join.call(location.ancestorOrigins, ",") : "?");
   });
   function mark() { var a = dd.querySelectorAll(".it"); a.forEach(function (el, i) { el.classList.toggle("on", i === sel); }); }
 
