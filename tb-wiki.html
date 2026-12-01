@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>TB WIKI</title>
+<style>
+  /* TB WIKI 검색 첫 화면(구글처럼 로고 + 검색창만). Notion 대문 맨 위에 임베드.
+     PC·휴대폰 둘 다(단 쌤 12/1). 바탕은 투명 → Notion 페이지 색이 비침 */
+  :root {
+    --tb: #ffffff; --wiki: #9b9a97; --box: #202020; --line: #3a3a3a; --text: #e6e6e4;
+    --muted: #8a8a8a; --hover: #2a2a2a; --focus: #ffffff;
+    color-scheme: dark;
+  }
+  /* 기기 라이트/다크와 Notion 테마가 달라도 늘 같게 보이도록(단 쌤 12/1):
+     라이트/다크 전환 없이, 로고·검색창을 고정된 어두운 판(#191919) 위에 둠 */
+  /* 높이는 임베드 칸에 딱 맞게(100%). 휴대폰에서 100vh가 칸보다 커져 아래로 더 내려가던 문제 해결(단 쌤 12/1) */
+  html, body { margin: 0; background: transparent; height: 100%; overflow: hidden; }
+  body { font-family: Pretendard, -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', sans-serif; }
+  .wrap { display: flex; flex-direction: column; align-items: center; padding: 20px 20px 24px; box-sizing: border-box;
+          background: #191919; border-radius: 16px; height: 100%; overflow-y: auto;
+          /* 결과가 많아도 스크롤바가 생겨 검색창이 옆으로 밀리지 않게: 스크롤은 되되 막대는 숨김(단 쌤 12/1) */
+          scrollbar-width: none; }
+  .wrap::-webkit-scrollbar { display: none; }
+  /* 로고: TB WIKI 시안 D(팀버핏 로고처럼 위 TB 겹선 + 아래 WIKI 슬랩 배지, 단 쌤 12/1 선택). 원본 wiki-logo.png */
+  .logo { display: block; width: clamp(170px, 50vw, 280px); height: auto; }
+  .sb { position: relative; width: 100%; max-width: 580px; margin-top: 0; }
+  .sb input { width: 100%; box-sizing: border-box; height: 52px; border-radius: 26px; border: 1px solid var(--line);
+              background: var(--box); color: var(--text); padding: 0 20px 0 48px; font-size: 16px; font-family: inherit; }
+  .sb input::placeholder { color: var(--muted); }
+  .sb input:focus { outline: none; border-color: var(--focus); }
+  .sb svg { position: absolute; left: 18px; top: 16px; width: 20px; height: 20px; stroke: var(--muted); fill: none; stroke-width: 2; }
+  .dd { margin-top: 8px; border: 1px solid var(--line); border-radius: 18px; background: var(--box); overflow: hidden; display: none; }
+  .it { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 48px;
+        padding: 8px 20px; color: var(--text); text-decoration: none; font-size: 15px; box-sizing: border-box; }
+  .it:hover, .it.on { background: var(--hover); }
+  .it .k { color: var(--muted); font-size: 12px; white-space: nowrap; }
+  .em { padding: 14px 20px; color: var(--muted); font-size: 14px; }
+  /* 휴대폰: 종류 표시를 이름 아래로 */
+  @media (max-width: 480px) {
+    .wrap { padding-top: 16px; }
+    .it { flex-direction: column; align-items: flex-start; gap: 2px; padding: 10px 18px; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="sb">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
+    <input id="q" type="search" placeholder="무엇이든 찾아보세요" aria-label="TB WIKI 검색" autocomplete="off" enterkeyhint="search">
+    <div class="dd" id="dd" role="listbox"></div>
+  </div>
+</div>
+<script>
+  // 검색 목록(Notion '위키 문서' 표에서 옮김). 제목·다른 이름·종류·링크. 표가 바뀌면 이 목록도 갱신
+  var DOCS = [
+    ["관리 매뉴얼 - TB 셀레브레이션 배지", "배지 핀 원형 핀 100회 배지 재고", "관리 매뉴얼", "4286c4cd1aa2812d9c8df3ad6c9f6031"],
+    ["응대 매뉴얼 - TB 셀레브레이션 진행", "셀레브 축하 셀레브레이션 회차 축하 촬영", "응대 매뉴얼", "4296c4cd1aa281c78bd1e2a8f327f81c"],
+    ["관리 매뉴얼 - TB 셀레브레이션 폼보드", "폼보드 판넬 회차 보드 촬영 보드", "관리 매뉴얼", "4296c4cd1aa281c3a82ce0069589f972"],
+    ["팀버핏 이용 약관", "약관 환불 양도 홀드", "정책", "41e6c4cd1aa28021885bd9377a0c051d"],
+    ["팀버핏 VM", "VM 포스터 POSM 사인물 게시물", "관리 매뉴얼", "2a26c4cd1aa280679316fee79cb66493"],
+    ["TB 경영자 진급 과정", "진급 경영자 과정 승진", "정책", "0396c4cd1aa283fa952181efb3136faa"],
+    ["TEAMBUTFIT Music", "음악 플레이리스트 선곡 스포티파이", "정책", "1ec6c4cd1aa280af833fc9c932e8f84c"]
+  ];
+  // 링크: 원본 링크(전체 주소)면 그대로, 아니면 Notion 페이지 ID로 주소 만듦
+  function href(v) { return /^https?:/.test(v) ? v : "https://www.notion.so/" + v; }
+  // PC: 같은 탭에서 바로 이동(_top). 휴대폰(터치): Notion 앱이 같은 탭 이동을 막아 새 창(_blank)
+  var TARGET = window.matchMedia("(pointer: coarse)").matches ? "_blank" : "_top";
+  var CHO = "ㄱㄲㄴㄷㄸㄹㅁㅂㅃㅅㅆㅇㅈㅉㅊㅋㅌㅍㅎ";
+  function cho(s) { var r = ""; for (var i = 0; i < s.length; i++) { var c = s.charCodeAt(i) - 44032; r += (c >= 0 && c < 11172) ? CHO[Math.floor(c / 588)] : s[i]; } return r; }
+  function norm(s) { return s.replace(/\s+/g, "").toLowerCase(); }
+  var q = document.getElementById("q"), dd = document.getElementById("dd"), sel = -1;
+  function esc(s) { return s.replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+  function render() {
+    var k = norm(q.value); sel = -1;
+    if (!k) { dd.style.display = "none"; dd.innerHTML = ""; return; }
+    var onlyCho = /^[ㄱ-ㅎ]+$/.test(k), hits = [];
+    DOCS.forEach(function (d) {
+      var t = norm(d[0]), a = norm(d[1]);
+      var score = onlyCho ? (cho(t).indexOf(k) >= 0 ? 2 : cho(a).indexOf(k) >= 0 ? 1 : 0)
+                          : (t.indexOf(k) >= 0 ? 2 : a.indexOf(k) >= 0 ? 1 : 0);
+      if (score) hits.push([score, d]);
+    });
+    hits.sort(function (x, y) { return y[0] - x[0]; });
+    hits = hits.slice(0, 6);
+    dd.innerHTML = hits.length ? hits.map(function (h) {
+      var d = h[1];
+      return '<a class="it" role="option" target="' + TARGET + '" rel="noopener" href="' + href(d[3]) + '"><span>' + esc(d[0]) + '</span><span class="k">' + esc(d[2]) + '</span></a>';
+    }).join("") : '<div class="em">찾는 문서가 없어요</div>';
+    dd.style.display = "block";
+  }
+  function mark() { var a = dd.querySelectorAll(".it"); a.forEach(function (el, i) { el.classList.toggle("on", i === sel); }); }
+  // Apps Script 웹 앱 주소(배포 후 여기에 넣음). 비어 있거나 실패하면 위 DOCS 목록으로 검색
+  var WIKI_API = "https://script.google.com/macros/s/AKfycbx1cyW3A7mH1uV_fGaE3WZkbq52VRRdGrIPuFqe-3uBCmKPVbwlBFIq7BICj6Yl-n4/exec";
+  if (WIKI_API) {
+    fetch(WIKI_API).then(function (r) { return r.json(); })
+      .then(function (j) { if (j && j.docs && j.docs.length) { DOCS = j.docs; if (q.value) render(); } })
+      .catch(function () {});
+  }
+  q.addEventListener("input", render);
+  q.addEventListener("keydown", function (e) {
+    var a = dd.querySelectorAll(".it"); if (!a.length) return;
+    if (e.key === "ArrowDown") { sel = Math.min(sel + 1, a.length - 1); mark(); e.preventDefault(); }
+    else if (e.key === "ArrowUp") { sel = Math.max(sel - 1, 0); mark(); e.preventDefault(); }
+    else if (e.key === "Enter") { (a[sel >= 0 ? sel : 0]).click(); e.preventDefault(); }
+  });
+</script>
+</body>
+</html>
