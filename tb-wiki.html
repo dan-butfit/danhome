@@ -42,6 +42,7 @@
     .wrap { padding-top: 16px; }
     .it { flex-direction: column; align-items: flex-start; gap: 2px; padding: 10px 18px; }
   }
+  .info { padding: 10px 20px 12px; color: var(--muted); font-size: 11px; line-height: 1.5; word-break: break-all; border-top: 1px solid var(--line); }
 </style>
 </head>
 <body>
@@ -53,58 +54,8 @@
   </div>
 </div>
 <script>
-  // 검색 목록(Notion '위키 문서' 표에서 옮김). 제목·다른 이름·종류·링크. 표가 바뀌면 이 목록도 갱신
-  var DOCS = [
-    ["관리 매뉴얼 - TB 셀레브레이션 배지", "배지 핀 원형 핀 100회 배지 재고", "관리 매뉴얼", "4286c4cd1aa2812d9c8df3ad6c9f6031"],
-    ["응대 매뉴얼 - TB 셀레브레이션 진행", "셀레브 축하 셀레브레이션 회차 축하 촬영", "응대 매뉴얼", "4296c4cd1aa281c78bd1e2a8f327f81c"],
-    ["관리 매뉴얼 - TB 셀레브레이션 폼보드", "폼보드 판넬 회차 보드 촬영 보드", "관리 매뉴얼", "4296c4cd1aa281c3a82ce0069589f972"],
-    ["팀버핏 이용 약관", "약관 환불 양도 홀드", "정책", "41e6c4cd1aa28021885bd9377a0c051d"],
-    ["팀버핏 VM", "VM 포스터 POSM 사인물 게시물", "관리 매뉴얼", "2a26c4cd1aa280679316fee79cb66493"],
-    ["TB 경영자 진급 과정", "진급 경영자 과정 승진", "정책", "0396c4cd1aa283fa952181efb3136faa"],
-    ["TEAMBUTFIT Music", "음악 플레이리스트 선곡 스포티파이", "정책", "1ec6c4cd1aa280af833fc9c932e8f84c"]
-  ];
-  // 링크: 원본 링크(전체 주소)면 그대로, 아니면 Notion 페이지 ID로 주소 만듦
-  function href(v) { return /^https?:/.test(v) ? v : "https://www.notion.so/" + v; }
-  // PC: 같은 탭에서 바로 이동(_top). 휴대폰(터치): Notion 앱이 같은 탭 이동을 막아 새 창(_blank)
-  var TARGET = window.matchMedia("(pointer: coarse)").matches ? "_blank" : "_top";
-  var CHO = "ㄱㄲㄴㄷㄸㄹㅁㅂㅃㅅㅆㅇㅈㅉㅊㅋㅌㅍㅎ";
-  function cho(s) { var r = ""; for (var i = 0; i < s.length; i++) { var c = s.charCodeAt(i) - 44032; r += (c >= 0 && c < 11172) ? CHO[Math.floor(c / 588)] : s[i]; } return r; }
-  function norm(s) { return s.replace(/\s+/g, "").toLowerCase(); }
-  var q = document.getElementById("q"), dd = document.getElementById("dd"), sel = -1;
-  function esc(s) { return s.replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
-  function render() {
-    var k = norm(q.value); sel = -1;
-    if (!k) { dd.style.display = "none"; dd.innerHTML = ""; return; }
-    var onlyCho = /^[ㄱ-ㅎ]+$/.test(k), hits = [];
-    DOCS.forEach(function (d) {
-      var t = norm(d[0]), a = norm(d[1]);
-      var score = onlyCho ? (cho(t).indexOf(k) >= 0 ? 2 : cho(a).indexOf(k) >= 0 ? 1 : 0)
-                          : (t.indexOf(k) >= 0 ? 2 : a.indexOf(k) >= 0 ? 1 : 0);
-      if (score) hits.push([score, d]);
-    });
-    hits.sort(function (x, y) { return y[0] - x[0]; });
-    hits = hits.slice(0, 6);
-    dd.innerHTML = hits.length ? hits.map(function (h) {
-      var d = h[1];
-      return '<a class="it" role="option" target="' + TARGET + '" rel="noopener" href="' + href(d[3]) + '"><span>' + esc(d[0]) + '</span><span class="k">' + esc(d[2]) + '</span></a>';
-    }).join("") : '<div class="em">찾는 문서가 없어요</div>';
-    dd.style.display = "block";
-  }
-  function mark() { var a = dd.querySelectorAll(".it"); a.forEach(function (el, i) { el.classList.toggle("on", i === sel); }); }
-  // Apps Script 웹 앱 주소(배포 후 여기에 넣음). 비어 있거나 실패하면 위 DOCS 목록으로 검색
-  var WIKI_API = "https://script.google.com/macros/s/AKfycbx1cyW3A7mH1uV_fGaE3WZkbq52VRRdGrIPuFqe-3uBCmKPVbwlBFIq7BICj6Yl-n4/exec";
-  if (WIKI_API) {
-    fetch(WIKI_API).then(function (r) { return r.json(); })
-      .then(function (j) { if (j && j.docs && j.docs.length) { DOCS = j.docs; if (q.value) render(); } })
-      .catch(function () {});
-  }
-  q.addEventListener("input", render);
-  q.addEventListener("keydown", function (e) {
-    var a = dd.querySelectorAll(".it"); if (!a.length) return;
-    if (e.key === "ArrowDown") { sel = Math.min(sel + 1, a.length - 1); mark(); e.preventDefault(); }
-    else if (e.key === "ArrowUp") { sel = Math.max(sel - 1, 0); mark(); e.preventDefault(); }
-    else if (e.key === "Enter") { (a[sel >= 0 ? sel : 0]).click(); e.preventDefault(); }
-  });
+  // 동작 코드는 tb-wiki.js에 따로 둠. 주소 끝에 1분마다 바뀌는 숫자를 붙여, 고치면 1분 안에 모든 기기에 반영(기기 캐시 문제 방지, 12/1)
+  (function () { var s = document.createElement("script"); s.src = "tb-wiki.js?t=" + Math.floor(Date.now() / 60000); document.body.appendChild(s); })();
 </script>
 </body>
 </html>
