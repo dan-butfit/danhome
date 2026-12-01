@@ -1,6 +1,6 @@
 // TB WIKI 검색 동작(tb-wiki.html·wiki.html이 불러 씀). 화면(CSS·검색창)은 html 쪽에 있음
 (function () {
-  var VER = "v5 (12/1)";
+  var VER = "v6 (12/1)";
   // 검색 목록 예비본(Apps Script가 응답하지 않을 때만 씀). 평소에는 아래 WIKI_API가 Notion '위키 문서' 표를 읽어 줌
   var DOCS = [
     ["관리 매뉴얼 - TB 셀레브레이션 배지", "배지 핀 원형 핀 100회 배지 재고", "관리 매뉴얼", "4286c4cd1aa2812d9c8df3ad6c9f6031"],
@@ -64,6 +64,8 @@
   function render() {
     var k = norm(q.value); sel = -1;
     if (!k) { dd.style.display = "none"; dd.innerHTML = ""; return; }
+    // size(또는 크기): 이 칸의 실제 크기를 검색창 안에 적음(휴대폰에서 목록이 잘려 안 보이는지 확인용)
+    if (k === "size" || k === "크기") { q.value = VER + " · 폭 " + window.innerWidth + " · 높이 " + window.innerHeight + (IS_TOUCH ? " · 터치" : " · 마우스"); dd.style.display = "none"; return; }
     var tm = k.match(/^(?:test|테스트)([1-9]?)$/);
     if (tm) { renderTest(tm[1]); return; }
     var onlyCho = /^[ㄱ-ㅎ]+$/.test(k), hits = [];
