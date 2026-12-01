@@ -81,7 +81,9 @@
   function title(t) { document.title = t ? t + " · TB WIKI" : "TB WIKI"; }
   function note(msg, kind) { return '<p class="state' + (kind ? " " + kind : "") + '">' + esc(msg) + "</p>"; }
   function fmtDate(iso) { var d = new Date(iso); return isNaN(d) ? "" : d.getFullYear() + "-" + ("0" + (d.getMonth() + 1)).slice(-2) + "-" + ("0" + d.getDate()).slice(-2); }
-  function canEdit() { return S.user && S.user.level >= 3; }
+  // 쓰기(새 문서·수정·삭제)는 아직 숨김(단 쌤 12/1: 혼란 방지, 어느 정도 개발된 뒤 다시 켬). 켜려면 true로
+  var WRITE_ON = false;
+  function canEdit() { return WRITE_ON && S.user && S.user.level >= 3; }
 
   // ── 화면: 첫 화면 · 검색 결과 ───────────────────────────────────
   function viewHome() { setMode("home"); title(""); q.value = ""; dd.style.display = "none"; main.innerHTML = canEdit() ? '<p class="home-act"><a class="btn ghost" href="#/new">새 문서 쓰기</a></p>' : ""; }
@@ -111,7 +113,7 @@
         '<p class="crumb">' + esc(badge(d)) + lock(d) + "</p>" +
         "<h1>" + (d.icon ? esc(d.icon) + " " : "") + esc(d.title) + "</h1>" +
         '<p class="meta">최종 수정 ' + esc(fmtDate(j.base || d.edited)) + (d.status && d.status !== "시행 중" ? " · " + esc(d.status) : "") +
-        (j.canEdit ? ' · <a href="#/e/' + d.id + '">수정</a>' : "") + "</p>" +
+        (j.canEdit && WRITE_ON ? ' · <a href="#/e/' + d.id + '">수정</a>' : "") + "</p>" +
         (toc.length > 3 ? '<nav class="toc"><b>목차</b>' + toc.map(function (t) { return '<a class="l' + t.lv + '" data-go="' + t.id + '">' + t.html.replace(/<a [^>]*>|<\/a>/g, "") + "</a>"; }).join("") + "</nav>" : "") +
         '<div class="body">' + (r.html || note("아직 내용이 없어요.")) + "</div></article>";
     }).catch(function (e) {
@@ -192,6 +194,7 @@
   function viewEdit(id) {
     setMode("page"); q.value = ""; title(id ? "수정" : "새 문서");
     if (!S.ready) { main.innerHTML = note("불러오는 중…"); return; }
+    if (!WRITE_ON) { location.hash = id ? "#/d/" + id : "#/"; return; }
     if (!canEdit()) { main.innerHTML = note(S.user ? "이 계정에는 쓰기 권한이 없어요." : "로그인한 뒤에 쓸 수 있어요.", "bad"); return; }
     main.innerHTML = note("불러오는 중…");
     var jobs = [S.opts ? Promise.resolve() : api("meta").then(function (j) { S.opts = j.options; }), id ? fetchDoc(id, true) : Promise.resolve(null)];
