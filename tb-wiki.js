@@ -1,6 +1,6 @@
 // TB WIKI 검색 동작(tb-wiki.html·wiki.html이 불러 씀). 화면(CSS·검색창)은 html 쪽에 있음
 (function () {
-  var VER = "v9 (12/1)";
+  var VER = "v10 (12/1)";
   // 검색 목록 예비본(Apps Script가 응답하지 않을 때만 씀). 평소에는 아래 WIKI_API가 Notion '위키 문서' 표를 읽어 줌
   var DOCS = [
     ["관리 매뉴얼 - TB 셀레브레이션 배지", "배지 핀 원형 핀 100회 배지 재고", "관리 매뉴얼", "4286c4cd1aa2812d9c8df3ad6c9f6031"],
@@ -41,7 +41,9 @@
     if (mode === "go") return ["go.html#u=" + encodeURIComponent(u), "_blank"];
     return [u, "_blank"];
   }
-  function modeNow() { return IS_PC_APP ? "blank" : IS_TOUCH ? MOBILE_MODE : "top"; }
+  // 단독(브라우저에서 바로 연 경우): 그냥 링크(같은 탭). 휴대폰 Safari·Chrome에서는 이 링크를 누르면 Notion 앱이 바로 그 문서를 엶(앱이 없으면 웹으로)
+  var EMBEDDED = window.self !== window.top;
+  function modeNow() { return !EMBEDDED ? "top" : IS_PC_APP ? "blank" : IS_TOUCH ? MOBILE_MODE : "top"; }
 
   // ── 검색 ─────────────────────────────────────────────────────────
   var CHO = "ㄱㄲㄴㄷㄸㄹㅁㅂㅃㅅㅆㅇㅈㅉㅊㅋㅌㅍㅎ";

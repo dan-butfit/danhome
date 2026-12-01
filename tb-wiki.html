@@ -5,6 +5,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <title>TB WIKI</title>
+<meta name="theme-color" content="#191919">
+<link rel="apple-touch-icon" href="wiki-icon-lifter.png">
+<link rel="icon" href="wiki-icon-lifter.png">
+<script>
+  // Notion에 끼워 넣지 않고 브라우저(Safari·Chrome)에서 바로 열었으면 '단독' 화면으로 그림(로고 + 검색창, 화면 전체 어두운 바탕)
+  if (window.self === window.top) document.documentElement.className = "solo";
+</script>
 <style>
   /* TB WIKI 검색 첫 화면(구글처럼 로고 + 검색창만). Notion 대문 맨 위에 임베드.
      PC·휴대폰 둘 다(단 쌤 12/1). 바탕은 투명 → Notion 페이지 색이 비침 */
@@ -24,7 +31,11 @@
           scrollbar-width: none; }
   .wrap::-webkit-scrollbar { display: none; }
   /* 로고: TB WIKI 시안 D(팀버핏 로고처럼 위 TB 겹선 + 아래 WIKI 슬랩 배지, 단 쌤 12/1 선택). 원본 wiki-logo.png */
-  .logo { display: block; width: clamp(170px, 50vw, 280px); height: auto; }
+  .logo { display: none; width: clamp(170px, 50vw, 280px); height: auto; }
+  /* 단독 화면: 구글 첫 화면처럼 로고 아래 검색창. 임베드에서는 로고를 숨김(Notion 제목이 이미 있음) */
+  html.solo, html.solo body { background: #191919; }
+  html.solo .wrap { border-radius: 0; padding-top: 16vh; }
+  html.solo .logo { display: block; margin-bottom: 32px; }
   .sb { position: relative; width: 100%; max-width: 580px; margin-top: 0; }
   .sb input { width: 100%; box-sizing: border-box; height: 52px; border-radius: 26px; border: 1px solid var(--line);
               background: var(--box); color: var(--text); padding: 0 20px 0 48px; font-size: 16px; font-family: inherit; }
@@ -47,6 +58,7 @@
 </head>
 <body>
 <div class="wrap">
+  <img class="logo" src="wiki-logo.png" alt="TB WIKI" width="660" height="344">
   <div class="sb">
     <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
     <input id="q" type="search" placeholder="무엇이든 찾아보세요" aria-label="TB WIKI 검색" autocomplete="off" enterkeyhint="search">
