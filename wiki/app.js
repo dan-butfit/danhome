@@ -35,7 +35,7 @@
     var only = /^[ㄱ-ㅎ]+$/.test(k), hits = [];
     S.docs.forEach(function (d) {
       var t = norm(d.title), a = norm(d.alias), sc = only ? (cho(t).indexOf(k) >= 0 ? 3 : cho(a).indexOf(k) >= 0 ? 1 : 0)
-        : (t.indexOf(k) === 0 ? 4 : t.indexOf(k) > 0 ? 3 : a.indexOf(k) >= 0 ? 2 : norm(d.kind + d.cat).indexOf(k) >= 0 ? 1 : 0);
+        : (t.indexOf(k) === 0 ? 4 : t.indexOf(k) > 0 ? 3 : a.indexOf(k) >= 0 ? 2 : norm(d.kind).indexOf(k) >= 0 ? 1 : 0);
       if (sc) hits.push([sc, d]);
     });
     hits.sort(function (x, y) { return y[0] - x[0] || (x[1].title < y[1].title ? -1 : 1); });
@@ -54,7 +54,7 @@
 
   // ── 화면 틀 ────────────────────────────────────────────────────
   var main = $("main"), q = $("q"), dd = $("dd"), sel = -1;
-  function badge(d) { return [d.kind, d.cat].filter(Boolean).join(" · "); }
+  function badge(d) { return d.kind || ""; }
   function lock(d) { return d.scope === "내부" ? " 🔒" : d.scope === "관계자" ? " 🔑" : ""; }
   function row(d) {
     return '<a class="it" role="option" href="#/d/' + d.id + '"><span class="it-t">' + (d.icon ? esc(d.icon) + " " : "") + esc(d.title || "제목 없음") + lock(d) + (d.status && d.status !== "시행 중" ? ' <em class="st">' + esc(d.status) + "</em>" : "") + '</span><span class="k">' + esc(badge(d)) + "</span></a>";
@@ -196,14 +196,15 @@
     main.innerHTML = note("불러오는 중…");
     var jobs = [S.opts ? Promise.resolve() : api("meta").then(function (j) { S.opts = j.options; }), id ? fetchDoc(id, true) : Promise.resolve(null)];
     Promise.all(jobs).then(function (res) {
-      var j = res[1], d = j ? j.doc : { title: "", alias: "", kind: "", cat: "", scope: "내부", status: "시행 중" }, md0 = j ? j.md : "", O = S.opts || {};
+      var j = res[1], d = j ? j.doc : { title: "", alias: "", kind: "", scope: "내부", status: "시행 중" }, md0 = j ? j.md : "", O = S.opts || {};
       main.innerHTML = '<form class="ed" id="ed" autocomplete="off">' +
         '<h1 class="rt">' + (id ? "문서 수정" : "새 문서") + "</h1>" +
         (j && j.external ? '<p class="hint">이 문서의 본문은 Notion의 다른 자리에 있어요. 여기서 고치면 그 문서가 바뀝니다.</p>' : "") +
         field("문서 이름", '<input id="e-title" maxlength="200" value="' + esc(d.title) + '" required>') +
         field("다른 이름(검색용)", '<input id="e-alias" maxlength="500" placeholder="현장에서 부르는 말을 쉼표로" value="' + esc(d.alias) + '">') +
-        '<div class="f-row">' + field("종류", selectBox("e-kind", O.kind || [], d.kind)) + field("칸", selectBox("e-cat", O.cat || [], d.cat)) +
+        '<div class="f-row">' + field("종류", selectBox("e-kind", O.kind || [], d.kind)) +
         field("공개 범위", selectBox("e-scope", ["공개", "관계자", "내부"], d.scope)) + field("상태", selectBox("e-status", O.status || ["시행 중", "종료"], d.status)) + "</div>" +
+        '<p class="hint">종류는 문장의 주어로 고릅니다. 제품 = 물건·공간·수업 / 응대 = 구성원이 고객님에게 / 조직 = 회사·구성원이 구성원에게</p>' +
         '<div class="tabs"><button type="button" class="tab on" data-tab="w">쓰기</button><button type="button" class="tab" data-tab="p">미리보기</button></div>' +
         '<div class="tools" id="tools">' + TOOLS.map(function (t, i) { return '<button type="button" data-tool="' + i + '">' + t[0] + "</button>"; }).join("") + "</div>" +
         '<textarea id="e-md" spellcheck="false" placeholder="내용을 적어 주세요">' + esc(md0) + "</textarea>" +
@@ -227,7 +228,7 @@
       function busy(on, text) { $("e-save").disabled = on; msg.className = "msg"; msg.textContent = text || ""; }
       $("ed").addEventListener("submit", function (e) {
         e.preventDefault();
-        var props = { title: $("e-title").value.trim(), alias: $("e-alias").value.trim(), kind: $("e-kind").value, cat: $("e-cat").value, scope: $("e-scope").value, status: $("e-status").value };
+        var props = { title: $("e-title").value.trim(), alias: $("e-alias").value.trim(), kind: $("e-kind").value, scope: $("e-scope").value, status: $("e-status").value };
         if (!props.title) { $("e-title").focus(); return; }
         var md = ta.value.replace(/\r\n?/g, "\n"), req;
         if (!id) req = api("create", { props: props, md: md });

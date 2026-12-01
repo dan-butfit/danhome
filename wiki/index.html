@@ -109,20 +109,20 @@
   .ed .f { display: block; margin: 0 0 14px; } .ed .f span { display: block; font-size: 13px; color: var(--dim); margin-bottom: 4px; }
   .ed input, .ed select, .ed textarea { width: 100%; background: var(--box); border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; font-size: 16px; }
   .ed input:focus, .ed select:focus, .ed textarea:focus { outline: none; border-color: #fff; }
-  .f-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+  .f-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
   .tabs { display: flex; gap: 6px; margin: 8px 0; } .tab { background: none; border: 1px solid var(--line); border-radius: 16px; height: 32px; padding: 0 14px; font-size: 14px; cursor: pointer; color: var(--dim); } .tab.on { color: #09080E; background: #fff; border-color: #fff; font-weight: 700; }
   .tools { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 8px; scrollbar-width: none; } .tools::-webkit-scrollbar { display: none; }
   .tools button { flex: none; background: var(--box); border: 1px solid var(--line); border-radius: 8px; height: 34px; padding: 0 12px; font-size: 13px; cursor: pointer; }
   .ed textarea { min-height: 52vh; line-height: 1.6; font-family: ui-monospace, Menlo, "Pretendard Variable", monospace; font-size: 15px; resize: vertical; }
   .pv { border: 1px solid var(--line); border-radius: 10px; padding: 16px; min-height: 52vh; }
-  .hint { color: var(--dim); font-size: 13px; margin: -8px 0 16px; } .msg { min-height: 22px; font-size: 14px; color: var(--dim); margin: 10px 0; }
+  .hint { color: var(--dim); font-size: 13px; margin: -6px 0 16px; } .msg { min-height: 22px; font-size: 14px; color: var(--dim); margin: 10px 0; }
   .acts { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
 
   @media (max-width: 600px) {
     header { padding: 8px 12px; gap: 8px; } .logo-s img { height: 24px; } #user { padding: 0 10px; font-size: 13px; max-width: 76px; }
     main { padding: 18px 16px 80px; }
     .it { flex-direction: column; align-items: flex-start; gap: 0; padding: 9px 16px; }
-    .cols { flex-direction: column; gap: 0; } .f-row { grid-template-columns: 1fr 1fr; } .tg-b { padding-left: 18px; }
+    .cols { flex-direction: column; gap: 0; } .f-row { grid-template-columns: 1fr; } .tg-b { padding-left: 18px; }
     .body h2 { font-size: 23px; } details.tg-h1 > summary { font-size: 23px; } details.tg-h2 > summary { font-size: 19px; } details.tg-h3 > summary { font-size: 17px; }
   }
 </style>
