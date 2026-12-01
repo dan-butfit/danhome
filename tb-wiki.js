@@ -1,6 +1,6 @@
 // TB WIKI 검색 동작(tb-wiki.html·wiki.html이 불러 씀). 화면(CSS·검색창)은 html 쪽에 있음
 (function () {
-  var VER = "v8 (12/1)";
+  var VER = "v9 (12/1)";
   // 검색 목록 예비본(Apps Script가 응답하지 않을 때만 씀). 평소에는 아래 WIKI_API가 Notion '위키 문서' 표를 읽어 줌
   var DOCS = [
     ["관리 매뉴얼 - TB 셀레브레이션 배지", "배지 핀 원형 핀 100회 배지 재고", "관리 매뉴얼", "4286c4cd1aa2812d9c8df3ad6c9f6031"],
@@ -21,7 +21,9 @@
   var UA = navigator.userAgent;
   var IS_PC_APP = /Electron/i.test(UA);
   var IS_TOUCH = window.matchMedia("(pointer: coarse)").matches;
-  var MOBILE_MODE = "blank"; // 휴대폰 앱에서 쓸 방식: top / blank / deep / go (시험 뒤 확정)
+  // 휴대폰 앱(12/1 단 쌤 아이폰에서 시험): 같은 탭 이동(1·2번)은 앱 속 브라우저 팝업으로 열림, 앱 주소 notion://(3·4·7번)은 무응답.
+  // 남는 길 = go.html 징검다리(5번): 팝업이 뜨고 → 거기서 앱 주소로 넘겨 앱이 문서를 엶 → 팝업은 ✕로 닫음
+  var MOBILE_MODE = "go";
 
   function full(v) { return /^https?:/.test(v) ? v : "https://www.notion.so/" + v; }
   function isNotion(u) { return /^https:\/\/([a-z0-9-]+\.)?notion\.(so|com|site)\//i.test(u); }

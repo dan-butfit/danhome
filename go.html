@@ -16,9 +16,12 @@
   .btn { display: block; width: 100%; max-width: 320px; box-sizing: border-box; padding: 16px 20px; border-radius: 26px;
          background: #ffffff; color: #09080E; font-size: 17px; font-weight: 800; text-decoration: none; }
   .sub { color: #8a8a8a; font-size: 14px; }
+  /* 닫기(✕) 단추가 있는 왼쪽 위를 가리키는 화살표 */
+  #arrow { display: none; position: fixed; left: 22px; top: 10px; font-size: 44px; line-height: 1; font-weight: 800; color: #00FF47; }
 </style>
 </head>
 <body>
+<div id="arrow" aria-hidden="true">↖</div>
 <div class="box">
   <p id="msg">Notion 앱에서 여는 중…</p>
   <a id="app" class="btn" href="#">Notion 앱에서 열기</a>
@@ -37,7 +40,7 @@
     app.href = deep; web.href = u;
     setTimeout(function () { location.href = deep; }, 60);   // 자동으로 한 번 시도. 안 넘어가면 위 버튼을 누름
     // 앱은 이 창 뒤에서 문서로 넘어감. 이 창은 스스로 닫을 수 없어 닫는 법을 알림
-    setTimeout(function () { msg.innerHTML = "문서를 Notion 앱에서 열었어요.<br>왼쪽 위 ✕를 눌러 이 창을 닫아 주세요."; msg.style.color = "#e6e6e4"; app.textContent = "안 열렸으면 누르기"; }, 900);
+    setTimeout(function () { msg.innerHTML = "문서가 Notion 앱에 열렸어요.<br>왼쪽 위 ✕를 누르면 보여요."; msg.style.color = "#e6e6e4"; msg.style.fontWeight = "800"; app.textContent = "안 열렸으면 누르기"; app.className = "sub"; web.style.display = "none"; document.getElementById("arrow").style.display = "block"; }, 900);
   })();
 </script>
 </body>
