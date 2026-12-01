@@ -1,6 +1,6 @@
 // TB WIKI 검색 동작(tb-wiki.html·wiki.html이 불러 씀). 화면(CSS·검색창)은 html 쪽에 있음
 (function () {
-  var VER = "v3 (12/1)";
+  var VER = "v4 (12/1)";
   // 검색 목록 예비본(Apps Script가 응답하지 않을 때만 씀). 평소에는 아래 WIKI_API가 Notion '위키 문서' 표를 읽어 줌
   var DOCS = [
     ["관리 매뉴얼 - TB 셀레브레이션 배지", "배지 핀 원형 핀 100회 배지 재고", "관리 매뉴얼", "4286c4cd1aa2812d9c8df3ad6c9f6031"],
@@ -34,6 +34,7 @@
     if (mode === "top-app") return ["https://app.notion.com/p/" + id, "_top"];
     if (mode === "deep-top") return ["notion://www.notion.so/" + id, "_top"];
     if (mode === "deep") return ["notion://www.notion.so/" + id, "_blank"];
+    if (mode === "deep-self") return ["notion://www.notion.so/" + id, "_self"];   // 임베드 틀 자신이 앱 주소를 엶
     if (mode === "go") return ["go.html#u=" + encodeURIComponent(u), "_blank"];
     return [u, "_blank"];
   }
@@ -50,10 +51,11 @@
   }
 
   // 시험 화면: 검색창에 test(또는 테스트)를 넣으면, 같은 문서를 여러 방식으로 여는 줄이 나옴. 어느 방식이 그 기기에서 되는지 가려내는 용도
-  var TESTS = [["top", "1번"], ["top-app", "2번"], ["deep-top", "3번"], ["deep", "4번"], ["go", "5번"], ["blank", "6번"]];
-  function renderTest() {
-    var doc = DOCS[0];
-    dd.innerHTML = TESTS.map(function (t) { return row(t[1] + " 눌러 보기", t[0], link(doc[3], t[0])); }).join("") +
+  var TESTS = [["top", "1번"], ["top-app", "2번"], ["deep-top", "3번"], ["deep", "4번"], ["go", "5번"], ["blank", "6번"], ["deep-self", "7번"]];
+  // test만 넣으면 전부, test3처럼 번호를 붙이면 그 줄만 나옴(목록이 안 보여도 엔터·검색 키로 그 방식을 바로 시험)
+  function renderTest(n) {
+    var doc = DOCS[0], list = n ? TESTS.filter(function (t) { return t[1] === n + "번"; }) : TESTS;
+    dd.innerHTML = list.map(function (t) { return row(t[1] + " 눌러 보기", t[0], link(doc[3], t[0])); }).join("") +
       '<div class="info">' + esc(VER + " · 지금 방식 " + modeNow() + " · " + (IS_TOUCH ? "터치" : "마우스") + " · " + (window.self !== window.top ? "임베드" : "단독") + " · " + UA) + '</div>';
     dd.style.display = "block";
   }
@@ -61,7 +63,8 @@
   function render() {
     var k = norm(q.value); sel = -1;
     if (!k) { dd.style.display = "none"; dd.innerHTML = ""; return; }
-    if (k === "test" || k === "테스트") { renderTest(); return; }
+    var tm = k.match(/^(?:test|테스트)([1-9]?)$/);
+    if (tm) { renderTest(tm[1]); return; }
     var onlyCho = /^[ㄱ-ㅎ]+$/.test(k), hits = [];
     DOCS.forEach(function (d) {
       var t = norm(d[0]), a = norm(d[1]);
